@@ -12,3 +12,6 @@ video/demo/raw/
 video/demo/node_modules/
 video/demo/public/
 video/demo/out/
+.open-next/
+.wrangler/
+.dev.vars

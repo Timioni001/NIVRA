@@ -73,7 +73,7 @@ export async function until<T>(what: string, look: () => Promise<T | undefined |
     const v = await look();
     if (v) return v;
     if (Date.now() > end) throw new Error(`Waited too long for ${what}. ${JSON.stringify(await db()`select b.label, b.status, b.outcome, b.error, b.timings, j.type, j.status as job, j.attempts, j.last_error from execution_branches b left join jobs j on j.subject_id = b.id order by b.created_at desc limit 8`)}`);
-    await new Promise((r) => setTimeout(r, 25));
+    await new Promise((r) => setTimeout(r, 100));
   }
 }
 

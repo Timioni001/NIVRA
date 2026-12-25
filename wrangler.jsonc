@@ -1,0 +1,36 @@
+// Cloudflare Workers configuration for NIVRA's Next.js web app and REST API.
+// Build:   npm run cf:build
+// Preview: npm run cf:preview
+// Deploy:  npm run cf:deploy
+//
+// Set secrets with:
+//   npx wrangler secret put DATABASE_URL
+//   npx wrangler secret put NIVRA_SECRET
+//   npx wrangler secret put S3_ACCESS_KEY_ID
+//   npx wrangler secret put S3_SECRET_ACCESS_KEY
+//
+// Note: Virtax itself (requires Linux + KVM) and the long-running `npm run worker`
+// background process must run outside Cloudflare Workers.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nivra",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "workers_dev": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "NIVRA_ARTIFACT_STORE": "s3",
+    "S3_REGION": "auto",
+    "NIVRA_SIGNUPS": "open"
+  }
+}
