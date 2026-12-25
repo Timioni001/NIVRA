@@ -14,7 +14,8 @@ import { Mark } from "./mark";
 import { MORE, NAV, isOn, type NavItem } from "./nav";
 import { ThemeToggle } from "./theme";
 
-const Palette = dynamic(() => import("./palette"), { ssr: false });
+const loadPalette = () => import("./palette");
+const Palette = dynamic(loadPalette, { ssr: false });
 
 const PANEL = "z-50 min-w-56 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_12px_40px_rgb(0_0_0/0.18)] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95";
 const ITEM = "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 text-sm text-ink-2 outline-none data-[highlighted]:bg-surface-3 data-[highlighted]:text-ink";
@@ -82,6 +83,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const [palette, setPalette] = useState(false);
   const [wanted, setWanted] = useState(false);
 
+  // Ready before it is first opened, so nothing typed right after Ctrl K is lost.
+  useEffect(() => { const t = setTimeout(() => void loadPalette(), 1500); return () => clearTimeout(t); }, []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setWanted(true); setPalette((o) => !o); } };
     addEventListener("keydown", key);
