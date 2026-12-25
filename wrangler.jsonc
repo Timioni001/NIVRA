@@ -30,7 +30,7 @@
   },
   "vars": {
     "NIVRA_ARTIFACT_STORE": "s3",
-    "S3_REGION": "auto",
+    "S3_BUCKET": "nivra-artifacts",
     "NIVRA_SIGNUPS": "open"
   }
 }

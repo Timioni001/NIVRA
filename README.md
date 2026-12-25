@@ -82,7 +82,7 @@ npm run worker
 
 Open `http://localhost:3000`, create an account, and connect your Virtax cluster under **Settings → Virtax**.
 
-For hosted deployment via web dashboards (**Supabase + Cloudflare R2 + Cloudflare Workers + Railway worker**), see [`docs/deploy.md`](docs/deploy.md).
+For hosted deployment via web dashboards (**Supabase + Cloudflare Workers + Railway worker**), see [`docs/deploy.md`](docs/deploy.md).
 
 ### Environment variables
 

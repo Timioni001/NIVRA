@@ -1,9 +1,8 @@
-# Deployment Checklist
+# Deployment Checklist (Free Tier)
 
-This guide walks through deploying NIVRA using web dashboards — no local CLI deploy required:
+This guide walks through deploying NIVRA using web dashboards and free tiers — no Cloudflare R2 or credit card for storage needed:
 
-- **Supabase** → PostgreSQL database (`DATABASE_URL`)
-- **Cloudflare R2** → Artifact storage (`NIVRA_ARTIFACT_STORE=s3`)
+- **Supabase** → PostgreSQL database (`DATABASE_URL`) **and** artifact storage (Supabase Storage S3 API)
 - **Cloudflare Workers** → Web app and REST API (`/api/v1`)
 - **Railway** → Background worker (`npm run worker`)
 - **Virtax cluster** → Linux server with KVM and kernel `>= 6.17` (connected inside the app under **Settings → Virtax**)
@@ -16,10 +15,11 @@ This guide walks through deploying NIVRA using web dashboards — no local CLI d
 
 ---
 
-## 1. Supabase (PostgreSQL)
+## 1. Supabase (Database + Artifact Storage)
 
+### Database (PostgreSQL)
 - [ ] Go to [supabase.com](https://supabase.com) and click **New Project**.
-- [ ] Pick a project name, region (close to your Cloudflare/Railway region), and a strong **database password**. Save the password.
+- [ ] Pick a project name, region (close to your Cloudflare/Railway region), and a strong **database password**. Save the password and note your **project region** (e.g. `eu-west-1` or `us-east-1`).
 - [ ] Once ready, click **Connect** at the top of the dashboard.
 - [ ] Copy the **Session pooler** connection string (port **`5432`**).
   - Do **not** use Transaction pooler (port `6543`) — NIVRA's reconciler uses `pg_try_advisory_lock` and `postgres.js` prepared statements, which require session-level connections.
@@ -29,24 +29,22 @@ This guide walks through deploying NIVRA using web dashboards — no local CLI d
   DATABASE_URL="postgresql://..." npm run migrate
   ```
 
----
+### Artifact Storage (S3-Compatible, Included Free)
+Workers do not have a local disk, so artifacts (patches, logs, reports, files) go in Supabase Storage via its built-in S3 API:
 
-## 2. Cloudflare R2 (Artifact Storage)
-
-Workers do not have a local disk, so artifacts (patches, logs, reports, files) go in R2:
-
-- [ ] In the Cloudflare Dashboard, open **R2 Object Storage** → **Create bucket**.
-- [ ] Name it `nivra-artifacts` (default settings are fine) and create it.
-- [ ] Go back to **R2 Object Storage** → **Manage R2 API Tokens** → **Create API token**.
-- [ ] Set permissions to **Object Read & Write** and scope it to the `nivra-artifacts` bucket.
-- [ ] Copy and save:
-  - **S3 Endpoint**: `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`
+- [ ] In your Supabase project, open **Storage** → **New bucket**.
+- [ ] Name it `nivra-artifacts`, leave it **private** (Public bucket **off**), and click **Save**.
+- [ ] Open **Storage → Settings** (or **Project Settings → Storage**).
+- [ ] Under **S3 Connection**, copy:
+  - **S3 Endpoint**: `https://<PROJECT_REF>.supabase.co/storage/v1/s3`
+  - **Region**: your project's region (e.g. `eu-west-1`, **not** `auto`)
+- [ ] Under **S3 Access Keys**, click **New access key**, give it a name (e.g. `nivra`), and save:
   - **Access Key ID**
   - **Secret Access Key**
 
 ---
 
-## 3. Cloudflare Workers (Web App & REST API)
+## 2. Cloudflare Workers (Web App & REST API)
 
 - [ ] In the Cloudflare Dashboard, go to **Compute (Workers)** → **Workers & Pages** → **Create** → **Import a repository**.
 - [ ] Select **`Timioni001/NIVRA`** on branch **`main`**.
@@ -63,11 +61,11 @@ Workers do not have a local disk, so artifacts (patches, logs, reports, files) g
 | `NIVRA_URL` | Variable | Your deployed URL (e.g. `https://nivra.<subdomain>.workers.dev`) |
 | `NIVRA_DB_POOL` | Variable | `4` (keeps serverless connections under Supabase limits) |
 | `NIVRA_ARTIFACT_STORE` | Variable | `s3` |
-| `S3_REGION` | Variable | `auto` |
+| `S3_REGION` | Variable | Your Supabase project region (e.g. `eu-west-1`) |
 | `S3_BUCKET` | Variable | `nivra-artifacts` |
-| `S3_ENDPOINT` | Secret | `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` |
-| `S3_ACCESS_KEY_ID` | Secret | From your R2 API token |
-| `S3_SECRET_ACCESS_KEY` | Secret | From your R2 API token |
+| `S3_ENDPOINT` | Secret | `https://<PROJECT_REF>.supabase.co/storage/v1/s3` |
+| `S3_ACCESS_KEY_ID` | Secret | From Supabase **S3 Access Keys** |
+| `S3_SECRET_ACCESS_KEY` | Secret | From Supabase **S3 Access Keys** |
 | `NIVRA_SIGNUPS` | Variable | `open` (change to `closed` after your team joins) |
 
 - [ ] *(Optional)* If you want one shared Virtax cluster for every org, also add `VIRTAX_API` and `VIRTAX_API_KEY` as secrets. Otherwise connect per-org inside the app.
@@ -77,7 +75,7 @@ Workers do not have a local disk, so artifacts (patches, logs, reports, files) g
 
 ---
 
-## 4. Railway (Background Worker)
+## 3. Railway (Background Worker)
 
 The durable job worker (`npm run worker`) must run as an always-on Node.js process because it polls PostgreSQL continuously, holds `pg_try_advisory_lock` for reconciliation, and maintains a persistent connection to Virtax.
 
@@ -95,11 +93,11 @@ The durable job worker (`npm run worker`) must run as an always-on Node.js proce
 | `NIVRA_URL` | Your Cloudflare Worker URL |
 | `NIVRA_DB_POOL` | `6` |
 | `NIVRA_ARTIFACT_STORE` | `s3` |
-| `S3_REGION` | `auto` |
+| `S3_REGION` | Same Supabase project region (e.g. `eu-west-1`) |
 | `S3_BUCKET` | `nivra-artifacts` |
-| `S3_ENDPOINT` | Same R2 endpoint |
-| `S3_ACCESS_KEY_ID` | Same R2 Access Key ID |
-| `S3_SECRET_ACCESS_KEY` | Same R2 Secret Access Key |
+| `S3_ENDPOINT` | Same Supabase S3 endpoint |
+| `S3_ACCESS_KEY_ID` | Same Supabase S3 Access Key ID |
+| `S3_SECRET_ACCESS_KEY` | Same Supabase S3 Secret Access Key |
 | `NIVRA_WORKER_CONCURRENCY` | `8` |
 
 - [ ] *(Optional)* Run migrations once right from Railway if you don't want to run them locally — temporarily set the start command to `npm run migrate`, wait for it to succeed, then switch it back to `npm run worker`.
@@ -107,7 +105,7 @@ The durable job worker (`npm run worker`) must run as an always-on Node.js proce
 
 ---
 
-## 5. Connect Virtax & Smoke Test
+## 4. Connect Virtax & Smoke Test
 
 - [ ] Open your deployed Cloudflare Worker URL (`https://...`).
 - [ ] Sign up and create your organization.
