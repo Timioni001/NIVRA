@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env
+.env.local
+.data/
+*.tsbuildinfo
+next-env.d.ts
+packages/*/dist/
+test-results/
+playwright-report/
+video/demo/raw/
+video/demo/node_modules/
+video/demo/public/
+video/demo/out/
