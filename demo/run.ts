@@ -42,10 +42,10 @@ if (!template) {
 
 const task = "The nightly order job is slow. Make it cheaper to run without changing what it returns.";
 const branches: BranchInput[] = [
-  { name: "Better algorithm", task, agent: { kind: "demo", playbook: "algorithm" }, checkpoint: "success" },
-  { name: "Less memory", task, agent: { kind: "demo", playbook: "memory" }, checkpoint: "success" },
-  { name: "Fewer queries", task, agent: { kind: "demo", playbook: "database" }, checkpoint: "success" },
-  { name: "Profile first", task, agent: { kind: "demo", playbook: "profile" }, checkpoint: "success" },
+  { name: "Better algorithm", task, agent: { kind: "demo", playbook: "algorithm" }, checkpoint: "success", max_attempts: 2 },
+  { name: "Less memory", task, agent: { kind: "demo", playbook: "memory" }, checkpoint: "success", max_attempts: 2 },
+  { name: "Fewer queries", task, agent: { kind: "demo", playbook: "database" }, checkpoint: "success", max_attempts: 2 },
+  { name: "Profile first", task, agent: { kind: "demo", playbook: "profile" }, checkpoint: "success", max_attempts: 2 },
 ];
 const submitted = await nivra.executions.submit({ project_id: project.id, name: "Speed up the nightly job", source: { template_id: template.id }, branches });
 console.log(`\nOne task, four machines: ${url}/app/executions/${submitted.id}\n`);

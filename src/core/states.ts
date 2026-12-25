@@ -24,7 +24,7 @@ export const canMove = (from: ExecState, to: ExecState): boolean => NEXT[from].i
 /** Every state `to` can be reached from. Used as the guard in the UPDATE itself, so two workers cannot both win. */
 export const sourcesOf = (to: ExecState): ExecState[] => EXEC_STATES.filter((from) => canMove(from, to));
 
-export const isOutcome = (s: string): s is Outcome => s === "COMPLETED" || s === "FAILED" || s === "CANCELLED" || s === "TIMED_OUT";
+const isOutcome = (s: string): s is Outcome => s === "COMPLETED" || s === "FAILED" || s === "CANCELLED" || s === "TIMED_OUT";
 export const isFinished = (s: ExecState): boolean => isOutcome(s) || s === "CLEANING" || s === "CLEANED";
 
 interface BranchView { status: ExecState; outcome: Outcome | null }

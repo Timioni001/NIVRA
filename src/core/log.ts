@@ -1,5 +1,5 @@
 type Fields = Record<string, unknown>;
-const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 } as const;
+const LEVELS = { debug: 10, info: 20, warn: 30, error: 40, silent: 100 } as const;
 const least = LEVELS[(process.env.NIVRA_LOG_LEVEL as keyof typeof LEVELS) ?? "info"] ?? 20;
 
 const HIDDEN = /key|token|secret|password|authorization/i;

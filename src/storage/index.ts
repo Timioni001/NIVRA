@@ -37,7 +37,7 @@ class FileStore implements ArtifactStore {
 interface S3Options { endpoint: string; region: string; bucket: string; accessKeyId: string; secretAccessKey: string }
 
 /** Three S3 calls signed with Signature Version 4, path-style, so any S3-compatible store works without its SDK. */
-export class S3Store implements ArtifactStore {
+class S3Store implements ArtifactStore {
   private readonly o: S3Options;
   constructor(o: S3Options) { this.o = o; }
 
@@ -53,7 +53,8 @@ export class S3Store implements ArtifactStore {
     const toSign = ["AWS4-HMAC-SHA256", now, scope, createHash("sha256").update(canonical).digest("hex")].join("\n");
     const k = [day, this.o.region, "s3", "aws4_request"].reduce<Buffer | string>((acc, part) => createHmac("sha256", acc).update(part).digest(), `AWS4${this.o.secretAccessKey}`);
     const signature = createHmac("sha256", k).update(toSign).digest("hex");
-    const { host: _host, ...sent } = headers;
+    // fetch sets the host header itself.
+    const sent = Object.fromEntries(Object.entries(headers).filter(([n]) => n !== "host"));
     return fetch(url, { method, body: body as BodyInit | undefined, signal: AbortSignal.timeout(60_000), headers: { ...sent, authorization: `AWS4-HMAC-SHA256 Credential=${this.o.accessKeyId}/${scope}, SignedHeaders=${names.join(";")}, Signature=${signature}` } });
   }
   async put(key: string, data: Uint8Array) {

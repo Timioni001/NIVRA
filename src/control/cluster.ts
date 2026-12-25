@@ -18,6 +18,9 @@ function adapter(endpoint: string, apiKey: string): VirtaxAdapter {
   return a;
 }
 
+/** Uses `a` for this endpoint and key from now on. The tests put a simulated cluster in with it. */
+export const provide = (endpoint: string, apiKey: string, a: VirtaxAdapter): void => void open.set(sha256(`${endpoint}\n${apiKey}`), a);
+
 /** The organization's own cluster, or else the server's shared one. */
 export async function clusterOf(orgId: string): Promise<VirtaxAdapter> {
   const [row] = await db()<Row[]>`select * from virtax_connections where org_id = ${orgId}`;

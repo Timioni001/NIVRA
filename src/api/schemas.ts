@@ -19,7 +19,7 @@ const cidr = z.string().refine((v) => {
   return bits === undefined || (/^\d{1,3}$/.test(bits) && Number(bits) <= (family === 4 ? 32 : 128));
 }, "Use an address block such as 203.0.113.0/24");
 
-export const egressRule = z.object({
+const egressRule = z.object({
   action: z.enum(["allow", "deny"]), to: cidr, protocol: z.enum(["tcp", "udp", "icmp"]).optional(), ports: z.array(z.number().int().min(1).max(65535)).max(15).optional(),
 }).refine((r) => !r.ports?.length || r.protocol === "tcp" || r.protocol === "udp", "Ports need the protocol tcp or udp");
 
@@ -37,7 +37,7 @@ export const createPolicy = z.object({ project_id: id("prj"), name, mode: z.enum
   .refine((p) => p.rules.reduce((n, r) => n + Math.max(1, r.ports?.length ?? 0), 0) <= 30, "Virtax takes at most 32 rules per machine, counted per port, and NIVRA adds two");
 
 const file = z.object({ path: absPath, content: z.string().max(1_000_000), encoding: z.enum(["utf8", "base64"]).default("utf8"), mode: z.number().int().min(0).max(0o777).default(0o644) });
-export const files = z.array(file).max(500).refine((all) => all.reduce((n, f) => n + f.content.length, 0) <= 8_000_000, "Files may hold 8 MB in all");
+const files = z.array(file).max(500).refine((all) => all.reduce((n, f) => n + f.content.length, 0) <= 8_000_000, "Files may hold 8 MB in all");
 
 export const createEnvironment = z.object({
   project_id: id("prj"), name, image: image.optional(), template_id: id("tpl").optional(), checkpoint_id: id("cpt").optional(),
@@ -53,7 +53,7 @@ export const createTemplate = z.object({
   cpus: cpus.default(1), memory_mb: memory.default(512), workdir: absPath.default("/workspace"), env: env.default({}), setup: z.array(command).max(50).default([]), files: files.default([]), network_policy_id: id("pol").nullish(),
 }).refine((t) => Boolean(t.environment_id) !== Boolean(t.image), "Build from exactly one of image or environment_id");
 
-export const agent = z.discriminatedUnion("kind", [
+const agent = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("command"), command }),
   z.object({ kind: z.literal("external"), command, task_format: z.enum(["text", "json"]).default("text") }),
   z.object({ kind: z.literal("demo"), playbook: z.enum(["algorithm", "memory", "database", "profile"]) }),
@@ -88,7 +88,6 @@ export const page = z.object({ limit: z.coerce.number().int().min(1).max(100).de
 export const logQuery = z.object({ after: z.coerce.number().int().min(0).default(0), limit: z.coerce.number().int().min(1).max(2000).default(500), wait: z.coerce.number().int().min(0).max(25).default(0) });
 
 export type AgentSpec = z.infer<typeof agent>;
-export type FileSpec = z.infer<typeof file>;
 export type CreateEnvironment = z.infer<typeof createEnvironment>;
 export type CreateTemplate = z.infer<typeof createTemplate>;
 export type CreateExecution = z.infer<typeof createExecution>;

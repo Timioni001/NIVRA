@@ -4,7 +4,7 @@ import { sha256 } from "../core/crypto.ts";
 import { AppError } from "../core/errors.ts";
 import { db, json } from "../db/index.ts";
 
-export const COOKIE = "nivra_session";
+const COOKIE = "nivra_session";
 const MAX_BODY = 12 * 1024 * 1024;
 
 export function sessionToken(req: Request): string | undefined {

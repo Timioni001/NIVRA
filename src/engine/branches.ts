@@ -283,7 +283,8 @@ async function followGuest(ctx: Ctx, virtax: VirtaxAdapter, b: Branch, dir: stri
 }
 
 async function exitCode(virtax: VirtaxAdapter, machine: string, dir: string): Promise<number | undefined> {
-  const r = await virtax.exec(machine, ["/bin/sh", "-c", 'if [ -f "$1/exit" ]; then cat "$1/exit"; fi', "sh", dir], { timeoutS: 30 });
+  const r = await virtax.exec(machine, ["/bin/sh", "-c", 'if [ -f "$1/exit" ]; then cat "$1/exit"; elif [ -f "$1/lost" ]; then echo lost; fi', "sh", dir], { timeoutS: 30 });
+  if (r.stdout.trim() === "lost") throw new Permanent("The machine restarted while the task was running, so the task was lost.");
   return r.stdout.trim() ? Number(r.stdout.trim()) : undefined;
 }
 

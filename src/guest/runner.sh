@@ -70,7 +70,15 @@ case $mode in
     ;;
   attach)
     : >> "$d/out"; : >> "$d/err"
-    if mkdir "$d/started" 2>/dev/null; then setsid sh "$0" job "$d" </dev/null >/dev/null 2>&1 & fi
+    boot=$(cat /proc/sys/kernel/random/boot_id)
+    if mkdir "$d/started" 2>/dev/null; then
+      echo "$boot" > "$d/boot"
+      setsid sh "$0" job "$d" </dev/null >/dev/null 2>&1 &
+    elif [ "$(cat "$d/boot" 2>/dev/null)" != "$boot" ]; then
+      # The machine restarted under the job, so nobody is left to write the exit code.
+      [ -f "$d/exit" ] || : > "$d/lost"
+      exit 0
+    fi
     tail -c "+$(($3 + 1))" -f "$d/out" & t1=$!
     tail -c "+$(($4 + 1))" -f "$d/err" >&2 & t2=$!
     trap 'kill $t1 $t2 2>/dev/null; exit 0' TERM INT HUP

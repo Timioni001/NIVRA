@@ -91,7 +91,7 @@ const cut = (s: string) => (s.length > 16_000 ? `${s.slice(0, 8_000)}\n[${s.leng
 
 interface State { messages: unknown[]; step: number; pending?: Call[] }
 
-export async function converse(provider: Provider, task: string, limits: { maxSteps: number; check?: string }, tools: HostTools): Promise<{ exitCode: number }> {
+async function converse(provider: Provider, task: string, limits: { maxSteps: number; check?: string }, tools: HostTools): Promise<{ exitCode: number }> {
   const state: State = tools.load<State>() ?? { messages: [], step: 0 };
   const talk: Conversation = provider.kind === "anthropic" ? new AnthropicConversation(provider, state.messages) : new ChatConversation(provider, state.messages);
   const save = (step: number, pending?: Call[]) => tools.save({ messages: talk.messages, step, pending } satisfies State);

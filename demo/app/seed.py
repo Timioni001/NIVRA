@@ -4,7 +4,7 @@ import random
 import sqlite3
 import sys
 
-CUSTOMERS, PRODUCTS, ORDERS = 220, 60, 1400
+CUSTOMERS, PRODUCTS, ORDERS = 120, 40, 500
 
 
 def seed(path="shop.db"):
