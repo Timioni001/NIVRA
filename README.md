@@ -28,7 +28,7 @@ The web/API control plane and background worker are separated from virtualizatio
 
 ```text
 app/                  Next.js 16 App Router pages and /api/v1/[...path] route handler
-components/           UI built on Canary Market's monochrome + amber design system
+components/           Monochrome + amber UI components, shell, landing, docs, and screens
 packages/sdk/         @nivra/sdk — typed client used by the web app, CLI, and demo
 packages/cli/         @nivra/cli — command-line interface (npx nivra)
 src/
@@ -168,7 +168,7 @@ VIRTAX_API=... VIRTAX_API_KEY=... npm run test:virtax
 
 ## UI & design system
 
-The frontend adapts the monochrome, high-contrast design system and amber dawn/halftone/ASCII CSS art treatments from the sibling `canary-market` application: `Geist`, `Geist Mono`, and `Outfit` variable fonts, rounded pill navigation, responsive mobile bottom nav, command palette (`Ctrl/Cmd+K`), dark/light theme support, and accessible icon+label status badges.
+The frontend uses a monochrome, high-contrast design system with amber dawn, halftone, and ASCII CSS art treatments: `Geist`, `Geist Mono`, and `Outfit` variable fonts, rounded pill navigation, responsive mobile bottom nav, command palette (`Ctrl/Cmd+K`), dark/light theme support, and accessible icon+label status badges.
 
 ---
 
