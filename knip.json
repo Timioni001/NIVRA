@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": [
+    "@fontsource-variable/*",
+    "@nivra/cli"
+  ],
+  "workspaces": {
+    ".": {
+      "entry": [
+        "demo/*.ts",
+        "tests/**/*.test.ts"
+      ]
+    },
+    "packages/*": {
+      "entry": [
+        "src/{index,main}.ts"
+      ]
+    }
+  }
+}

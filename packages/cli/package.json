@@ -1,0 +1,11 @@
+{
+  "name": "@nivra/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The nivra command.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "nivra": "./src/main.ts" },
+  "dependencies": { "@nivra/sdk": "*" },
+  "engines": { "node": ">=22.18" }
+}
