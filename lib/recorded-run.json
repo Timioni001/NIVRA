@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-25T11:30:00.688Z",
+  "where": "a one-worker cluster whose processors were emulated in software",
+  "name": "Speed up the nightly job",
+  "source": "orderbook v1",
+  "prepare": {
+    "machine_ms": 22428,
+    "setup_ms": 36003,
+    "capture_ms": 3114
+  },
+  "branches": [
+    {
+      "label": "A",
+      "name": "Better algorithm",
+      "outcome": "COMPLETED",
+      "fork_ms": 13339,
+      "run_ms": 138113,
+      "summary": "similar_pairs rewritten. Recommendation time went from 518.4 to 44.4 ms.",
+      "tests": {
+        "passed": 6,
+        "total": 6
+      },
+      "focus": {
+        "name": "Recommendation time",
+        "unit": "ms",
+        "after": 44.4,
+        "before": 518.4
+      }
+    },
+    {
+      "label": "B",
+      "name": "Less memory",
+      "outcome": "COMPLETED",
+      "fork_ms": 5290,
+      "run_ms": 120590,
+      "summary": "export_csv rewritten. Export peak memory went from 580 to 1.4 KB.",
+      "tests": {
+        "passed": 6,
+        "total": 6
+      },
+      "focus": {
+        "name": "Export peak memory",
+        "unit": "KB",
+        "after": 1.4,
+        "before": 580
+      }
+    },
+    {
+      "label": "C",
+      "name": "Fewer queries",
+      "outcome": "COMPLETED",
+      "fork_ms": 13305,
+      "run_ms": 86211,
+      "summary": "revenue_by_customer rewritten. Report queries went from 2127 to 1.",
+      "tests": {
+        "passed": 6,
+        "total": 6
+      },
+      "focus": {
+        "name": "Report queries",
+        "unit": "",
+        "after": 1,
+        "before": 2127
+      }
+    },
+    {
+      "label": "D",
+      "name": "Profile first",
+      "outcome": "COMPLETED",
+      "fork_ms": 13128,
+      "run_ms": 96056,
+      "summary": "revenue_by_customer rewritten. Report time went from 4352 to 55.1 ms.",
+      "tests": {
+        "passed": 6,
+        "total": 6
+      },
+      "focus": {
+        "name": "Report time",
+        "unit": "ms",
+        "after": 55.1,
+        "before": 4352
+      }
+    }
+  ]
+}
