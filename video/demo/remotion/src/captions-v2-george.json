@@ -1,0 +1,142 @@
+[
+ {
+  "start": 0.0,
+  "end": 5.6,
+  "text": "This is NIVRA. You prepare one Linux\nenvironment, and NIVRA forks it into as"
+ },
+ {
+  "start": 5.68,
+  "end": 7.12,
+  "text": "machines as you need."
+ },
+ {
+  "start": 10.0,
+  "end": 15.44,
+  "text": "Right now, every coding agent means a\nfresh machine and a fresh setup, one after"
+ },
+ {
+  "start": 15.52,
+  "end": 21.36,
+  "text": "another. And one attempt can mess up the\nnext. NIVRA prepares the environment once,"
+ },
+ {
+  "start": 21.44,
+  "end": 22.56,
+  "text": "then forks it."
+ },
+ {
+  "start": 24.0,
+  "end": 30.08,
+  "text": "No sign-up, no waiting. The overview shows\nyour cluster is connected \u2014 one worker,"
+ },
+ {
+  "start": 30.2,
+  "end": 35.04,
+  "text": "eight CPUs, sixteen gigabytes \u2014 and\neverything that's already running."
+ },
+ {
+  "start": 35.0,
+  "end": 41.72,
+  "text": "One project, Orderbook. One template,\nalready built and ready: the sample app, a"
+ },
+ {
+  "start": 41.84,
+  "end": 47.4,
+  "text": "seeded database, passing tests, captured\nas a single point in under a second."
+ },
+ {
+  "start": 49.0,
+  "end": 55.08,
+  "text": "One task: make the nightly job cheaper,\nwithout changing what it returns. Four"
+ },
+ {
+  "start": 55.16,
+  "end": 60.68,
+  "text": "branches fork from the same point, at the\nsame time. Each one is its own machine."
+ },
+ {
+  "start": 61.56,
+  "end": 66.76,
+  "text": "Better algorithm: recommendation time, ten\npoint five milliseconds down to zero"
+ },
+ {
+  "start": 66.84,
+  "end": 74.12,
+  "text": "point seven. Less memory: export peak,\nfive eighty kilobytes down to one point"
+ },
+ {
+  "start": 74.2,
+  "end": 80.12,
+  "text": "Fewer queries: two thousand one hundred\ntwenty-seven queries down to one. Profile"
+ },
+ {
+  "start": 80.2,
+  "end": 86.52,
+  "text": "first: report time, forty-five point eight\nmilliseconds down to one point one. All"
+ },
+ {
+  "start": 86.6,
+  "end": 89.72,
+  "text": "four: six of six tests pass."
+ },
+ {
+  "start": 91.0,
+  "end": 96.04,
+  "text": "Here's the same run in the app. The\nlineage graph shows every branch from fork"
+ },
+ {
+  "start": 96.12,
+  "end": 101.64,
+  "text": "checkpoint, and each branch keeps its own\nresult, logs, patch, and files."
+ },
+ {
+  "start": 103.0,
+  "end": 108.52,
+  "text": "Nothing is lost. The checkpoint a branch\nleaves restores as a fresh environment,"
+ },
+ {
+  "start": 108.6,
+  "end": 114.12,
+  "text": "its tests run again. The checkpoints and\nthe files the branches left are all here."
+ },
+ {
+  "start": 115.0,
+  "end": 120.04,
+  "text": "Forks are sets of machines that began as\nthe same one. And starting another run"
+ },
+ {
+  "start": 120.12,
+  "end": 124.44,
+  "text": "takes one form: pick a template, write the\ntask, go."
+ },
+ {
+  "start": 126.0,
+  "end": 131.92,
+  "text": "Settings covers the rest. Virtax shows the\ncluster connected. API keys run the"
+ },
+ {
+  "start": 132.0,
+  "end": 138.24,
+  "text": "command line and the SDK. Members, limits,\nmodels, and an audit log of everything"
+ },
+ {
+  "start": 138.32,
+  "end": 139.2,
+  "text": "that happened."
+ },
+ {
+  "start": 141.0,
+  "end": 146.2,
+  "text": "Usage counts every machine minute, and the\ndocs explain how it all fits together."
+ },
+ {
+  "start": 149.0,
+  "end": 156.36,
+  "text": "NIVRA. Prepare once. Fork instantly. Run\nit yourself at nivra-virtax dot boxd dot"
+ },
+ {
+  "start": 156.52,
+  "end": 157.32,
+  "text": "sh."
+ }
+]

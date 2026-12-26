@@ -1,0 +1,31 @@
+# Test database for `npm test`.
+#
+# The test harness (tests/support/world.ts) connects to the database in
+# TEST_DATABASE_URL, defaulting to postgres://nivra:nivra@127.0.0.1:5432/nivra_test,
+# and creates a fresh throwaway database per test file. This service provides
+# exactly that database. The credentials here are local-only test defaults,
+# not used anywhere else.
+#
+#   docker compose up -d   # start Postgres
+#   npm test               # run the full suite
+#   docker compose down    # stop Postgres (add -v to wipe its data)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nivra
+      POSTGRES_PASSWORD: nivra
+      POSTGRES_DB: nivra_test
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - nivra-test-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nivra -d nivra_test"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+volumes:
+  nivra-test-db:

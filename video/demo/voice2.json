@@ -1,0 +1,61 @@
+{
+ "model": "eleven_v4",
+ "voice": "alice",
+ "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+ "scenes": [
+  {
+   "id": "v3s1",
+   "start": 0.0,
+   "end": 17.28,
+   "text": "This is NIVRA. You prepare one Linux environment once, and NIVRA forks it into as many machines as you need, so your coding agents can try different fixes at once. In this run, four branches start from the same point, and every one passes all six tests."
+  },
+  {
+   "id": "v3s2",
+   "start": 17.78,
+   "end": 38.58,
+   "text": "It is Friday afternoon, and the nightly job is too slow. Four ideas could fix it \u2014 a better algorithm, less memory, fewer queries, a profiled run. Each idea usually needs its own machine and setup, and one attempt can mess up the next. NIVRA prepares the environment once, and forks it."
+  },
+  {
+   "id": "v3s3",
+   "start": 39.08,
+   "end": 56.44,
+   "text": "No sign-up, no waiting. The overview shows your cluster is connected: one worker, eight CPUs, sixteen gigabytes, and everything already running. Each job runs in its own microVM: a small virtual machine with its own disk and network."
+  },
+  {
+   "id": "v3s4",
+   "start": 56.94,
+   "end": 76.22,
+   "text": "One project, Orderbook. One template, ready. A template is the recipe: image, files, setup commands, seeding the database, running the tests. NIVRA captures the environment as a point: a snapshot of machine, disk, and memory, taken in under a second."
+  },
+  {
+   "id": "v3s5",
+   "start": 76.72,
+   "end": 117.28,
+   "text": "Here is that Friday job, running live: one task, make the nightly job cheaper without changing what it returns. Four branches fork from the same point, each one its own machine. Better algorithm: recommendation time, ten point five milliseconds down to zero point seven. Less memory: export peak, five eighty kilobytes down to one point four. Fewer queries: two thousand one hundred twenty-seven queries down to one. Profile first: report time, forty-five point eight milliseconds down to one point one. All four: six of six tests pass."
+  },
+  {
+   "id": "v3s6",
+   "start": 117.78,
+   "end": 128.34,
+   "text": "Here is the same run in the app. The lineage graph shows every branch, from fork to checkpoint. A checkpoint is a branch frozen at the end of its run."
+  },
+  {
+   "id": "v3s7",
+   "start": 128.84,
+   "end": 139.32,
+   "text": "A checkpoint restores, and its tests run again, six tests, all passing. Another run takes one form: pick a template, write the task, go."
+  },
+  {
+   "id": "v3s8",
+   "start": 139.82,
+   "end": 151.58,
+   "text": "Settings covers the rest: Virtax, API keys, members, limits, models, audit log. Usage counts machine minutes; the docs explain the rest."
+  },
+  {
+   "id": "v3s9",
+   "start": 152.08,
+   "end": 160.48,
+   "text": "NIVRA. Prepare once. Fork instantly. Run it yourself at nivra-virtax dot boxd dot sh."
+  }
+ ]
+}

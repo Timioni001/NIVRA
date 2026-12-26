@@ -1,5 +1,5 @@
 import type { Actor } from "../control/access.ts";
-import { actorFromKey, actorFromSession } from "../control/auth.ts";
+import { actorFromKey, actorFromSession, demoActor } from "../control/auth.ts";
 import { sha256 } from "../core/crypto.ts";
 import { AppError } from "../core/errors.ts";
 import { db, json } from "../db/index.ts";
@@ -37,9 +37,19 @@ export async function authenticate(req: Request): Promise<Actor> {
   }
   const token = sessionToken(req);
   const actor = token && (await actorFromSession(token));
-  if (!actor) throw new AppError("unauthenticated", "Sign in, or send an API key as a bearer token.");
-  if (req.method !== "GET" && req.method !== "HEAD") checkOrigin(req);
-  return actor;
+  if (actor) {
+    if (req.method !== "GET" && req.method !== "HEAD") checkOrigin(req);
+    return actor;
+  }
+  // Hackathon demo mode (NIVRA_DEMO_OPEN=1): no session, no sign-in — the
+  // request runs as the Demo Org's owner, so anyone can play around with
+  // the real product: create, fork, run, edit and delete.
+  const demo = await demoActor();
+  if (demo) {
+    if (req.method !== "GET" && req.method !== "HEAD") checkOrigin(req);
+    return demo;
+  }
+  throw new AppError("unauthenticated", "Sign in, or send an API key as a bearer token.");
 }
 
 export async function readBody(req: Request): Promise<unknown> {

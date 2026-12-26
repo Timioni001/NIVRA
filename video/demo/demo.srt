@@ -1,0 +1,146 @@
+1
+00:00:00,000 --> 00:00:05,520
+This is NIVRA. You prepare one Linux
+environment once, and NIVRA forks it into
+
+2
+00:00:05,600 --> 00:00:10,160
+as many machines as you need, so your
+coding agents can try different fixes at
+
+3
+00:00:10,240 --> 00:00:15,840
+once. In this run, four branches start
+from the same point, and every one passes
+
+4
+00:00:15,920 --> 00:00:17,360
+all six tests.
+
+5
+00:00:17,780 --> 00:00:23,970
+It is Friday afternoon, and the nightly
+job is too slow. Four ideas could fix it —
+
+6
+00:00:23,990 --> 00:00:30,180
+a better algorithm, less memory, fewer
+queries, a profiled run. Each idea usually
+
+7
+00:00:30,300 --> 00:00:35,620
+needs its own machine and setup, and one
+attempt can mess up the next. NIVRA
+
+8
+00:00:35,700 --> 00:00:38,660
+prepares the environment once, and forks
+it.
+
+9
+00:00:39,080 --> 00:00:45,240
+No sign-up, no waiting. The overview shows
+your cluster is connected: one worker,
+
+10
+00:00:45,360 --> 00:00:51,080
+eight CPUs, sixteen gigabytes, and
+everything already running. Each job runs
+
+11
+00:00:51,120 --> 00:00:56,520
+in its own microVM: a small virtual
+machine with its own disk and network.
+
+12
+00:00:56,940 --> 00:01:03,900
+One project, Orderbook. One template,
+ready. A template is the recipe: image,
+
+13
+00:01:03,980 --> 00:01:09,020
+files, setup commands, seeding the
+database, running the tests. NIVRA
+
+14
+00:01:09,100 --> 00:01:14,380
+captures the environment as a point: a
+snapshot of machine, disk, and memory,
+
+15
+00:01:14,460 --> 00:01:16,300
+taken in under a second.
+
+16
+00:01:16,720 --> 00:01:23,120
+Here is that Friday job, running live: one
+task, make the nightly job cheaper without
+
+17
+00:01:23,200 --> 00:01:28,640
+changing what it returns. Four branches
+fork from the same point, each one its own
+
+18
+00:01:28,720 --> 00:01:34,880
+machine. Better algorithm: recommendation
+time, ten point five milliseconds down to
+
+19
+00:01:35,000 --> 00:01:40,960
+zero point seven. Less memory: export
+peak, five eighty kilobytes down to one
+
+20
+00:01:41,040 --> 00:01:46,800
+point four. Fewer queries: two thousand
+one hundred twenty-seven queries down to
+
+21
+00:01:46,960 --> 00:01:52,320
+one. Profile first: report time,
+forty-five point eight milliseconds down
+
+22
+00:01:52,400 --> 00:01:57,360
+to one point one. All four: six of six
+tests pass.
+
+23
+00:01:57,780 --> 00:02:02,980
+Here is the same run in the app. The
+lineage graph shows every branch, from
+
+24
+00:02:03,060 --> 00:02:08,420
+fork to checkpoint. A checkpoint is a
+branch frozen at the end of its run.
+
+25
+00:02:08,840 --> 00:02:15,240
+A checkpoint restores, and its tests run
+again, six tests, all passing. Another run
+
+26
+00:02:15,320 --> 00:02:19,400
+takes one form: pick a template, write the
+task, go.
+
+27
+00:02:19,820 --> 00:02:27,740
+Settings covers the rest: Virtax, API
+keys, members, limits, models, audit log.
+
+28
+00:02:27,820 --> 00:02:31,660
+Usage counts machine minutes; the docs
+explain the rest.
+
+29
+00:02:32,080 --> 00:02:39,600
+NIVRA. Prepare once. Fork instantly. Run
+it yourself at nivra-virtax dot boxd dot
+
+30
+00:02:39,760 --> 00:02:40,560
+sh.

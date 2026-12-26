@@ -45,7 +45,7 @@ export function Hero() {
       <div>
         <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-7xl">Fork compute. Multiply intelligence.</h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">Set up one Linux machine. Fork it while it runs, memory and all, and let every coding agent try its own idea in its own copy.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"><Link href="/signup" className="pill-ink h-12 px-6 text-[15px]">Create an account <ArrowRight className="size-4" aria-hidden /></Link><a href="#how" className="link-underline inline-flex min-h-11 items-center text-[15px] font-medium text-ink-2 hover:text-ink">How it works</a></div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"><Link href="/app" className="pill-ink h-12 px-6 text-[15px]">Open NIVRA <ArrowRight className="size-4" aria-hidden /></Link><a href="#how" className="link-underline inline-flex min-h-11 items-center text-[15px] font-medium text-ink-2 hover:text-ink">How it works</a></div>
       </div>
       <div>
         <Art kind="dawn" mark={false} className="rounded-[34px] p-2.5 pb-10 md:p-3.5 md:pb-14"><RunCard /></Art>

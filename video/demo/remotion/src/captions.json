@@ -1,0 +1,152 @@
+[
+ {
+  "start": 0.0,
+  "end": 5.52,
+  "text": "This is NIVRA. You prepare one Linux\nenvironment once, and NIVRA forks it into"
+ },
+ {
+  "start": 5.6,
+  "end": 10.16,
+  "text": "as many machines as you need, so your\ncoding agents can try different fixes at"
+ },
+ {
+  "start": 10.24,
+  "end": 15.84,
+  "text": "once. In this run, four branches start\nfrom the same point, and every one passes"
+ },
+ {
+  "start": 15.92,
+  "end": 17.36,
+  "text": "all six tests."
+ },
+ {
+  "start": 17.78,
+  "end": 23.97,
+  "text": "It is Friday afternoon, and the nightly\njob is too slow. Four ideas could fix it \u2014"
+ },
+ {
+  "start": 23.99,
+  "end": 30.18,
+  "text": "a better algorithm, less memory, fewer\nqueries, a profiled run. Each idea usually"
+ },
+ {
+  "start": 30.3,
+  "end": 35.62,
+  "text": "needs its own machine and setup, and one\nattempt can mess up the next. NIVRA"
+ },
+ {
+  "start": 35.7,
+  "end": 38.66,
+  "text": "prepares the environment once, and forks\nit."
+ },
+ {
+  "start": 39.08,
+  "end": 45.24,
+  "text": "No sign-up, no waiting. The overview shows\nyour cluster is connected: one worker,"
+ },
+ {
+  "start": 45.36,
+  "end": 51.08,
+  "text": "eight CPUs, sixteen gigabytes, and\neverything already running. Each job runs"
+ },
+ {
+  "start": 51.12,
+  "end": 56.52,
+  "text": "in its own microVM: a small virtual\nmachine with its own disk and network."
+ },
+ {
+  "start": 56.94,
+  "end": 63.9,
+  "text": "One project, Orderbook. One template,\nready. A template is the recipe: image,"
+ },
+ {
+  "start": 63.98,
+  "end": 69.02,
+  "text": "files, setup commands, seeding the\ndatabase, running the tests. NIVRA"
+ },
+ {
+  "start": 69.1,
+  "end": 74.38,
+  "text": "captures the environment as a point: a\nsnapshot of machine, disk, and memory,"
+ },
+ {
+  "start": 74.46,
+  "end": 76.3,
+  "text": "taken in under a second."
+ },
+ {
+  "start": 76.72,
+  "end": 83.12,
+  "text": "Here is that Friday job, running live: one\ntask, make the nightly job cheaper without"
+ },
+ {
+  "start": 83.2,
+  "end": 88.64,
+  "text": "changing what it returns. Four branches\nfork from the same point, each one its own"
+ },
+ {
+  "start": 88.72,
+  "end": 94.88,
+  "text": "machine. Better algorithm: recommendation\ntime, ten point five milliseconds down to"
+ },
+ {
+  "start": 95.0,
+  "end": 100.96,
+  "text": "zero point seven. Less memory: export\npeak, five eighty kilobytes down to one"
+ },
+ {
+  "start": 101.04,
+  "end": 106.8,
+  "text": "point four. Fewer queries: two thousand\none hundred twenty-seven queries down to"
+ },
+ {
+  "start": 106.96,
+  "end": 112.32,
+  "text": "one. Profile first: report time,\nforty-five point eight milliseconds down"
+ },
+ {
+  "start": 112.4,
+  "end": 117.36,
+  "text": "to one point one. All four: six of six\ntests pass."
+ },
+ {
+  "start": 117.78,
+  "end": 122.98,
+  "text": "Here is the same run in the app. The\nlineage graph shows every branch, from"
+ },
+ {
+  "start": 123.06,
+  "end": 128.42,
+  "text": "fork to checkpoint. A checkpoint is a\nbranch frozen at the end of its run."
+ },
+ {
+  "start": 128.84,
+  "end": 135.24,
+  "text": "A checkpoint restores, and its tests run\nagain, six tests, all passing. Another run"
+ },
+ {
+  "start": 135.32,
+  "end": 139.4,
+  "text": "takes one form: pick a template, write the\ntask, go."
+ },
+ {
+  "start": 139.82,
+  "end": 147.74,
+  "text": "Settings covers the rest: Virtax, API\nkeys, members, limits, models, audit log."
+ },
+ {
+  "start": 147.82,
+  "end": 151.66,
+  "text": "Usage counts machine minutes; the docs\nexplain the rest."
+ },
+ {
+  "start": 152.08,
+  "end": 159.6,
+  "text": "NIVRA. Prepare once. Fork instantly. Run\nit yourself at nivra-virtax dot boxd dot"
+ },
+ {
+  "start": 159.76,
+  "end": 160.56,
+  "text": "sh."
+ }
+]

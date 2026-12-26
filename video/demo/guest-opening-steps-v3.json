@@ -1,0 +1,1 @@
+[{"goto":"/","wait":9000},{"hold":3000,"moveTo":[460,581],"ms":700},{"click":[460,581],"label":"Open NIVRA hero"},{"wait":9000},{"hold":8000,"moveTo":[700,300],"ms":700},{"hold":3000}]

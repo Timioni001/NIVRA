@@ -49,6 +49,39 @@ export async function signIn(input: { email: string; password: string }): Promis
 
 export const signOut = async (token: string) => void (await db()`delete from sessions where token_hash = ${sha256(token)}`);
 
+/**
+ * Hackathon demo mode. NIVRA_DEMO_OPEN=1 removes the sign-in wall: every
+ * unauthenticated request runs as the Demo Org's owner, so anyone who opens
+ * the app can play around with the real product — create, fork, run, edit
+ * and delete — with no account needed. A real session or API key still wins
+ * over the demo identity when one is sent. Revert by unsetting NIVRA_DEMO_OPEN.
+ */
+export const demoOpen = () => process.env.NIVRA_DEMO_OPEN === "1" || process.env.NIVRA_DEMO_OPEN === "true";
+
+const DEMO_EMAIL = "demo@nivra.video";
+
+/** The demo identity: the Demo Org's owner, for anyone without a session. */
+export async function demoActor(): Promise<Actor | undefined> {
+  if (!demoOpen()) return undefined;
+  const [r] = await db()<{ user_id: string; org_id: string; role: Role; name: string }[]>`
+    select u.id as user_id, m.org_id, m.role, u.name from users u join memberships m on m.user_id = u.id where u.email = ${DEMO_EMAIL} order by m.created_at limit 1`;
+  if (r) return { type: "user", id: r.user_id, userId: r.user_id, orgId: r.org_id, role: r.role, name: r.name };
+  // Fresh database: provision the demo identity once. Its password is a
+  // random value nobody knows, so nobody can sign in as Demo; the Demo
+  // Org's owner membership is only ever used by the demo identity itself
+  // and by a real API key made for it.
+  const password = await hashPassword(newToken("nvs").token);
+  const made = await db().begin(async (tx) => {
+    const user = { id: newId("usr"), email: DEMO_EMAIL, name: "Demo User" };
+    await tx`insert into users (id, email, name, password_hash) values (${user.id}, ${user.email}, ${user.name}, ${password})`;
+    const orgId = newId("org");
+    await tx`insert into organizations (id, name) values (${orgId}, ${"Demo Org"})`;
+    await tx`insert into memberships (org_id, user_id, role) values (${orgId}, ${user.id}, ${"owner"})`;
+    return { user, orgId };
+  });
+  return { type: "user", id: made.user.id, userId: made.user.id, orgId: made.orgId, role: "owner", name: "Demo User" };
+}
+
 export async function actorFromSession(token: string): Promise<Actor | undefined> {
   const [r] = await db()<{ user_id: string; org_id: string; role: Role; name: string }[]>`
     select s.user_id, s.org_id, m.role, u.name from sessions s join users u on u.id = s.user_id join memberships m on m.user_id = s.user_id and m.org_id = s.org_id

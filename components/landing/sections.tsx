@@ -105,7 +105,7 @@ export function FinalCta() {
         <Art kind="dawn" mark={false} className="rounded-[32px] px-6 pb-36 pt-20 text-center md:pb-44 md:pt-24">
           <Mark className="mx-auto size-12 text-white" />
           <h2 className="mx-auto mt-8 max-w-2xl font-display text-4xl font-semibold tracking-[-0.03em] text-white md:text-6xl">Try every idea at once.</h2>
-          <div className="mt-8 flex justify-center"><Link href="/signup" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-black transition-colors hover:bg-white/90">Create an account <ArrowRight className="size-4" aria-hidden /></Link></div>
+          <div className="mt-8 flex justify-center"><Link href="/app" className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-black transition-colors hover:bg-white/90">Open NIVRA <ArrowRight className="size-4" aria-hidden /></Link></div>
         </Art>
       </div>
     </section>

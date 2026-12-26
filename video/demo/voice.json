@@ -1,0 +1,53 @@
+{
+  "scenes": [
+    {
+      "end": 11,
+      "id": "s1",
+      "start": 0,
+      "text": "This is NIVRA. You prepare one Linux environment, and NIVRA forks it into as many machines as you need, so your coding agents can all work at once."
+    },
+    {
+      "end": 23,
+      "id": "s2",
+      "start": 11,
+      "text": "Right now, every agent attempt means a fresh machine and a fresh setup, one after another. And one attempt can mess up the next. NIVRA prepares the environment once, then forks it."
+    },
+    {
+      "end": 45,
+      "id": "s3",
+      "start": 23,
+      "text": "Here's the Orderbook app, a slow nightly report. NIVRA prepared it once: one machine booted in six seconds, set up in two point three, tested, and captured, memory and disk, as a single point. Now that point is ready to fork."
+    },
+    {
+      "end": 80,
+      "id": "s4",
+      "start": 45,
+      "text": "One task: make the nightly job cheaper, without changing what it returns. Four branches fork from the same point, at the same time. Each one is its own machine, and each one measures the code, rewrites one function, and runs the tests. Better algorithm: recommendation time, twelve point eight milliseconds down to zero point eight. Less memory: export peak, five eighty kilobytes down to one point four. Fewer queries: two thousand one hundred twenty-seven queries down to one. Profile first: report time, forty-three point nine milliseconds down to one point one. All four: six of six tests pass."
+    },
+    {
+      "end": 95,
+      "id": "s5",
+      "start": 80,
+      "text": "Nothing is lost. The checkpoint a branch leaves can be restored as a fresh environment, and its tests run again, exactly as they were."
+    },
+    {
+      "end": 115,
+      "id": "s6",
+      "start": 95,
+      "text": "And this isn't a simulation. Every branch ran on a real Virtax microVM, on a real cluster, forked from one captured point. The engineers are rule-based programs. No paid model key, no guessing."
+    },
+    {
+      "end": 135,
+      "id": "s7",
+      "start": 115,
+      "text": "Here's the proof, straight from the run. Four machines, four fixes, six of six tests each, and the checkpoint restored and re-tested. Forks took about two seconds each. The whole run took about thirty seconds."
+    },
+    {
+      "end": 145,
+      "id": "s8",
+      "start": 135,
+      "text": "NIVRA. Prepare once. Fork instantly. Run it yourself at nivra-virtax dot boxd dot sh."
+    }
+  ],
+  "test_line": "This is NIVRA. You prepare one Linux environment, and NIVRA forks it into as many machines as you need, so your coding agents can all work at once."
+}
