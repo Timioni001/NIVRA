@@ -31,11 +31,16 @@ The proof, measured live on a real Virtax cluster: one slow nightly job, four br
 
 ## What was built during the hackathon
 
-**All of NIVRA was built between 21 December 2026 and 2 January 2027 for the Virtax Holiday Hackathon 2026.** Nothing in this repository predates the hackathon. What was built, in one place:
+**All of NIVRA was built between 21 December 2026 and 2 January 2027 for the Virtax Holiday Hackathon 2026.** Nothing in this repository predates the hackathon.
+
+**Team:** Timi labs
+
+What was built, in one place:
 
 - **The product itself** — the Next.js 16 web app and REST API (`/api/v1`), the durable PostgreSQL-backed worker and reconciler, the Virtax adapter (`src/virtax/adapter.ts`), the template engine, the fork/checkpoint/lineage system, the SDK (`@nivra/sdk`) and CLI (`@nivra/cli`), and the full test suite.
 - **The Virtax integration** — every Virtax call (network, disk, machine, point capture, fork, cleanup) against Virtax 0.1.21, running on a real cluster with KVM (see [Running on Virtax](#running-on-virtax)).
 - **The Orderbook signature demo** (`demo/`) — a real SQLite order-report app with unit tests and benchmarks, four rule-based demo engineers, and the filmed run whose numbers are quoted in this README.
+- **The Logscan second demo workload** (`demo/app-logscan/`, `demo/run-logscan.ts`) — a second, different sample app (a slow access-log analyser) proving NIVRA generalises beyond Orderbook: same fork → branches → checkpoint flow, same four playbooks, run live on 26 December 2026 (see [Second workload: Logscan](#second-workload-logscan)).
 - **The live demo deployment** — the public build at https://nivra-virtax.boxd.sh, including the no-sign-in demo mode (`NIVRA_DEMO_OPEN=1`).
 - **The demo video** (`video/demo/`) — a 2:40 walkthrough filmed entirely on the live product, with script, captions, and report.
 - **This README and its images** — every screenshot is the real product; every chart uses the real measured numbers.
@@ -75,7 +80,7 @@ src/
   guest/runner.sh     Detached guest runner with offset-resumable logs and exit tracking
   storage/            Artifact store abstraction (local filesystem or S3-compatible)
   db/                 PostgreSQL connection and SQL migrations
-demo/                 Signature 4-branch Orderbook demo and sample SQLite application
+demo/                 Signature 4-branch Orderbook demo and sample SQLite application, plus the Logscan second workload
 tests/                Unit, Virtax adapter, access/auth, engine, real-cluster, and E2E tests
 ```
 
@@ -132,6 +137,21 @@ All four branches passed **6 of 6 tests**. The branch A checkpoint was then rest
 
 *A branch checkpoint: what reproduces it (Virtax point ID, source machine, template, image), captured in 559 ms, ready to restore or fork. The demo run produced 17 such checkpoints.*
 
+### Second workload: Logscan
+
+One demo could be a special case. Logscan (`demo/app-logscan/`, run with `npm run demo:logscan`) is a second, different sample app — a slow access-log analyser with 20,000 lines of log, three jobs, and six tests — put through the same flow: one template (`logscan v1`), one task, four concurrent branches, same four rule-based demo engineer playbooks (the engineer detects which sample app it is in and applies that app's fix). Full write-up: [`demo/second-workload.md`](demo/second-workload.md).
+
+Run live on 26 December 2026 against the real Virtax cluster — execution [`exe_1masm9wgdcczgfsafhd3cqsmc`](https://nivra-virtax.boxd.sh/app/executions/exe_1masm9wgdcczgfsafhd3cqsmc), 21.6 s from submission to all four branches complete. Template build first: machine boot 6.0 s, setup 4.4 s, point capture 0.6 s.
+
+| Branch | Idea | Measured result | Improvement |
+| --- | --- | --- | --- |
+| **A — Better algorithm** | `top_paths` rewritten | Top paths **985.4 → 25.2 ms** | 39× |
+| **B — Less memory** | `write_report` rewritten | Report peak memory **5351.2 → 21.7 KB** | 247× |
+| **C — Fewer reads** | `count_by_code` rewritten | Count by code **135.5 → 25.4 ms** | 5.3× |
+| **D — Profile first** | `top_paths` rewritten | Top paths **989.2 → 24.7 ms** | 40× |
+
+All four branches passed **6 of 6 tests**. The branch A checkpoint was then restored as a fresh environment and its tests re-run: **"Ran 6 tests in 0.854s — OK"**.
+
 The landing page preview uses a recorded run stored in [`lib/recorded-run.json`](lib/recorded-run.json) with its exact date and environment noted alongside the numbers (it was recorded on a one-worker software-emulated cluster, so timings are longer than bare-metal KVM hardware).
 
 ---
@@ -174,7 +194,7 @@ Open [https://nivra-virtax.boxd.sh](https://nivra-virtax.boxd.sh). There is no s
 
 Two honest caveats:
 
-- **The demo machine sleeps.** It is a Boxd machine that hibernates after 4 hours idle; the first visit after a sleep takes a while to wake, and the demo stack restarts with it. If the link does not answer immediately, try again in a minute.
+- **The demo machine sleeps.** It is a Boxd machine that hibernates after 4 hours idle; the first visit after a sleep takes a while to wake, and the demo stack restarts with it. If the link does not answer immediately, try again in a minute. A keep-alive checks the site every 30 minutes and restarts the stack when it is down — see the [operations runbook](docs/ops.md) for the full picture (architecture, wake/restart steps, and what to do when the site is down).
 - **Guests can change everything.** Demo mode gives every visitor owner access, so the demo data can be edited or deleted by anyone. The Orderbook run can always be rebuilt with `npm run demo`.
 
 ---
@@ -205,7 +225,7 @@ npm run worker
 
 Open `http://localhost:3000`, create an account, and connect your Virtax cluster under **Settings → Virtax**.
 
-For hosted deployment via web dashboards (**Supabase + Cloudflare Workers + Railway worker**), see [`docs/deploy.md`](docs/deploy.md). Note that the live demo at https://nivra-virtax.boxd.sh is **not** deployed that way: it runs on a single Boxd machine with a local PostgreSQL and the filesystem artifact store — the Supabase/Cloudflare/Railway route is a second, documented way to run the same code.
+For hosted deployment via web dashboards (**Supabase + Cloudflare Workers + Railway worker**), see [`docs/deploy.md`](docs/deploy.md). Note that the live demo at https://nivra-virtax.boxd.sh is **not** deployed that way: it runs on a single Boxd machine with its database on Supabase (project NIVRA, session pooler) and the filesystem artifact store — the Supabase/Cloudflare/Railway route is a second, documented way to run the same code. The Cloudflare Worker deployment is not live yet (see `../keep-alive-and-wake.md` for the blocker).
 
 ### Demo mode (no sign-in)
 
@@ -307,13 +327,21 @@ Executions run agents inside the guest microVMs. The built-in adapters are:
 ## Testing & verification
 
 ```bash
+docker compose up -d   # start the Postgres the tests need (see below)
+npm test               # Unit, adapter, access/RBAC, and engine tests — 32 tests, all passing
 npm run typecheck      # TypeScript check
 npm run lint           # ESLint
 npm run build          # Next.js production build
 npx knip               # Unused files, exports, and dependencies
-npm test               # Unit, adapter, access/RBAC, and engine tests (requires PostgreSQL)
 npm run test:e2e       # Playwright browser tests
 ```
+
+`npm test` needs PostgreSQL: the harness creates a fresh throwaway database
+per test file. `docker-compose.yml` provides it (user `nivra`, database
+`nivra_test`, port 5432), so `docker compose up -d && npm test` is the
+one-command setup. Without Docker, point the suite at any PostgreSQL 16+
+with `TEST_DATABASE_URL` — see [docs/testing.md](docs/testing.md) for the
+details and the expected outcome (verified 2026-12-26: 32 of 32 pass).
 
 For real Virtax cluster verification (creates a base machine, captures a point, forks two concurrent machines, asserts filesystem/process isolation, verifies the point outlives the parent machine, and cleans up all resources):
 

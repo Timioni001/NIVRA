@@ -26,6 +26,15 @@ The default when `TEST_DATABASE_URL` is unset is
 Expected outcome (verified 2026-12-26): all four files pass — 8 access,
 3 adapter, 13 engine, 8 unit tests, 32 in total.
 
+## Troubleshooting
+
+- `ECONNREFUSED` on `127.0.0.1:5432`: Postgres is not running — start it with
+  `docker compose up -d`, or set `TEST_DATABASE_URL` to a running instance.
+- `ENOSPC: no space left on device` during a run: the harness writes test
+  artifacts under your temp directory, and a small `/tmp` (for example a
+  512 MB tmpfs) can fill up. Point `TMPDIR` at a directory with room, e.g.
+  `TMPDIR=$HOME/.test-tmp npm test`.
+
 ## Real Virtax cluster tests
 
 `tests/real/cluster.test.ts` runs against a live Virtax cluster: it creates a

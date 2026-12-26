@@ -30,7 +30,12 @@
   },
   "vars": {
     "NIVRA_ARTIFACT_STORE": "s3",
+    "S3_ENDPOINT": "https://kdjttacixjmdlnblotsr.storage.supabase.co/storage/v1/s3",
+    "S3_REGION": "eu-west-1",
     "S3_BUCKET": "nivra-artifacts",
+    "NIVRA_DB_POOL": "4",
+    "NIVRA_URL": "https://nivra.timioni1490.workers.dev",
+    "NIVRA_DEMO_OPEN": "1",
     "NIVRA_SIGNUPS": "open"
   }
 }
