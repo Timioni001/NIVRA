@@ -5,8 +5,28 @@
  * `nivra-org`. A create first looks for a resource with its own key, so a retry after a crash or an
  * unknown outcome finds the machine that was made instead of making a second one.
  */
-import { MiB, connect, id as ids, type Client, type Disk, type Egress, type Machine, type Matching, type OciPoint, type Process } from "virtax";
+import type { Client, Disk, Egress, Machine, Matching, OciPoint, Process } from "virtax";
 import { InfraError, normalize } from "./errors.ts";
+
+// The virtax package generates code from strings when it loads, which some
+// runtimes (Cloudflare Workers) forbid. Load it lazily, only when a cluster
+// operation is actually attempted, so importing this file never crashes a
+// read-only request. Every method below reaches the cluster through use(),
+// which loads the package first.
+type VirtaxModule = typeof import("virtax");
+let MiB!: VirtaxModule["MiB"];
+let connect!: VirtaxModule["connect"];
+let ids!: VirtaxModule["id"];
+let loaded = false;
+
+async function loadVirtax(): Promise<void> {
+  if (loaded) return;
+  const vx = await import("virtax");
+  MiB = vx.MiB;
+  connect = vx.connect;
+  ids = vx.id;
+  loaded = true;
+}
 
 export interface EgressRule { action: "allow" | "deny"; to: string; protocol?: "tcp" | "udp" | "icmp"; ports?: number[] }
 export interface EgressPolicy { mode: "none" | "allowlist" | "open"; rules: EgressRule[] }
@@ -43,6 +63,7 @@ export class VirtaxAdapter {
   }
 
   private async use(): Promise<Client> {
+    await loadVirtax();
     this.client ??= connect({ endpoint: this.options.endpoint, apiKey: this.options.apiKey });
     try {
       return await this.client;
